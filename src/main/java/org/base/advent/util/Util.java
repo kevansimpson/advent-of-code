@@ -30,8 +30,8 @@ public class Util {
                                 .filter(i -> lines.get(i).isBlank()), IntStream.of(lines.size()))
                         .flatMapToInt(s -> s).toArray();
         return IntStream.range(0, indexes.length - 1)
-                .mapToObj(i -> lines.subList(indexes[i] + 1, indexes[i + 1]))
-                .collect(Collectors.toList());
+                .mapToObj(i -> new ArrayList<>(lines.subList(indexes[i] + 1, indexes[i + 1])))
+                .collect(Collectors.toCollection(ArrayList::new));
     }
 
     public static BigInteger factorial(int n) {
