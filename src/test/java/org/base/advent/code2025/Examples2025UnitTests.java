@@ -2,6 +2,7 @@ package org.base.advent.code2025;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.base.advent.PuzzleTester;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -67,9 +68,7 @@ public class Examples2025UnitTests extends PuzzleTester {
                 "@.@@@.@@@@",
                 ".@@@@@@@@.",
                 "@.@.@@@.@.");
-        testSolutions(new Day04(), testData,
-                13, Pair::getLeft,
-                43, Pair::getRight);
+        testSolutions(new Day04(), testData, 13, Pair::getLeft, 43, Pair::getRight);
     }
 
     @Test
@@ -78,9 +77,7 @@ public class Examples2025UnitTests extends PuzzleTester {
                 "3-5", "10-14", "16-20", "12-18",
                 "",
                 "1", "5", "8", "11", "17", "32");
-        testSolutions(new Day05(), testData,
-                3, Pair::getLeft,
-                14L, Pair::getRight);
+        testSolutions(new Day05(), testData, 3, Pair::getLeft, 14L, Pair::getRight);
     }
 
     @Test
@@ -143,9 +140,7 @@ public class Examples2025UnitTests extends PuzzleTester {
                 "[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}",
                 "[...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}",
                 "[.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}");
-        testSolutions(new Day10(pool), testData,
-                7, Pair::getLeft,
-                33L, Pair::getRight);
+        testSolutions(new Day10(pool), testData, 7, Pair::getLeft, 33L, Pair::getRight);
     }
 
     @Test
@@ -177,5 +172,44 @@ public class Examples2025UnitTests extends PuzzleTester {
                 "ggg: out",
                 "hhh: out");
         testSolutions(new Day11(pool), testData2, 0, Pair::getLeft, 2L, Pair::getRight);
+    }
+
+    @Test @Disabled("solution in progress")
+    public void testDay12Examples() {
+        final List<String> testData = Arrays.asList(
+                "0:",
+                "###",
+                "##.",
+                "##.",
+                "",
+                "1:",
+                "###",
+                "##.",
+                ".##",
+                "",
+                "2:",
+                ".##",
+                "###",
+                "##.",
+                "",
+                "3:",
+                "##.",
+                "###",
+                "##.",
+                "",
+                "4:",
+                "###",
+                "#..",
+                "###",
+                "",
+                "5:",
+                "###",
+                ".#.",
+                "###",
+                "",
+                "4x4: 0 0 0 0 2 0",
+                "12x5: 1 0 1 0 2 2",
+                "12x5: 1 0 1 0 3 2");
+        testSolutions(new Day12(), testData, 2L, Pair::getLeft, 0, Pair::getRight);
     }
 }
