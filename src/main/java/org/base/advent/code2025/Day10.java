@@ -1,5 +1,11 @@
 package org.base.advent.code2025;
 
+import com.google.ortools.Loader;
+import com.google.ortools.linearsolver.MPConstraint;
+import com.google.ortools.linearsolver.MPObjective;
+import com.google.ortools.linearsolver.MPSolver;
+import com.google.ortools.linearsolver.MPVariable;
+import org.apache.commons.lang3.time.StopWatch;
 import org.base.advent.ParallelSolution;
 
 import java.util.*;
@@ -9,11 +15,6 @@ import java.util.function.ToLongFunction;
 import static java.lang.Integer.parseInt;
 import static java.lang.Long.parseLong;
 import static java.lang.Math.min;
-import com.google.ortools.Loader;
-import com.google.ortools.linearsolver.MPConstraint;
-import com.google.ortools.linearsolver.MPObjective;
-import com.google.ortools.linearsolver.MPSolver;
-import com.google.ortools.linearsolver.MPVariable;
 /**
  * <a href="https://adventofcode.com/2025/day/10">Day 10</a>
  */
@@ -59,9 +60,9 @@ public class Day10 extends ParallelSolution<List<String>> {
         }
     }
 
-    static {
-        Loader.loadNativeLibraries();
-    }
+//    static {
+//        Loader.loadNativeLibraries();
+//    }
 
     public Day10(ExecutorService pool) {
         super(pool);
@@ -106,7 +107,20 @@ public class Day10 extends ParallelSolution<List<String>> {
         return minSteps - 1;
     }
 
+    private static final class Libs {
+        static {
+            StopWatch sw = new StopWatch();
+            sw.start();
+            System.out.println("Loading OR Tools libraries");
+            Loader.loadNativeLibraries();
+            sw.stop();
+            System.out.println("Done loading OR Tools libraries: "+ sw.getDuration());
+        }
+        static void ensure() {}   // calling this triggers one-time init
+    }
+
     static int part2(Machine m) {
+        Libs.ensure();
         MPSolver solver = MPSolver.createSolver("SCIP");
         int numButtons = m.buttons.size();
         int numCounters = m.joltage.size();
@@ -149,7 +163,8 @@ public class Day10 extends ParallelSolution<List<String>> {
 
         return -1;
     }
-    
+
+    // brute force, not performant at scale
     static int part2a(Machine m) {
         int[] best = new int[]{Integer.MAX_VALUE};
         int[] presses = new int[m.buttons.size()];
