@@ -1,0 +1,34 @@
+package org.base.advent.code2026;
+
+import org.apache.commons.lang3.tuple.Pair;
+import org.base.advent.PuzzleTester;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/**
+ * Verify answers for AoC days in 2026.
+ */
+public class Solutions2026UnitTests extends PuzzleTester {
+    private static final ExecutorService pool = Executors.newFixedThreadPool(20);
+
+    @Test
+    public void verifyDay01() {
+        testSolutions(new Day01(), readNumbers("/2026/input01.txt"),
+                71020800, Pair::getLeft,
+                31507434, Pair::getRight);
+    }
+
+    @BeforeAll
+    public static void start() {
+        banner(2026);
+    }
+
+    @AfterAll
+    public static void stop() {
+        banner(2026);
+    }
+}
