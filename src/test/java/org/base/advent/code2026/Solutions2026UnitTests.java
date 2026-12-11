@@ -29,6 +29,13 @@ public class Solutions2026UnitTests extends PuzzleTester {
                 5431, Pair::getRight);
     }
 
+    @Test
+    public void verifyDay03() {
+        testSolutions(new Day03(), readLines("/2026/input03.txt"),
+                387, Pair::getLeft,
+                1916, Pair::getRight);
+    }
+
     @BeforeAll
     public static void start() {
         banner(2026);

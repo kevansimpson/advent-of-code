@@ -2,6 +2,7 @@ package org.base.advent.code2026;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.base.advent.PuzzleTester;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -33,5 +34,58 @@ public class Examples2026UnitTests extends PuzzleTester {
         assertEquals(33, day02.maxDistance("vrvbvg"));
         assertEquals(55, day02.maxDistance("groovyyoyo"));
         assertEquals(103, day02.maxDistance("roygbvroygbvroygbv"));
+    }
+
+    @Nested
+    class Day03Examples {
+        Day03 day03 = new Day03();
+
+        @Test
+        public void testPart1() {
+            // 1 square each
+            List<String> map1 = List.of("#...#", ".....", ".....", ".....", "#...#");
+            List<String> map2 = List.of(".#..#", ".....", ".....", ".#..#", ".....");
+            List<String> map3 = List.of(".....", ".....", ".##..", ".##..", ".....");
+            List<String> map4 = List.of("#.###", ".##.#", "##.##", ".#.#.", ".##.#");
+            // 2 squares each
+            List<String> map5 = List.of("#..#", ".##.", ".##.", "#..#");
+            List<String> map6 = List.of("#...#", ".....", "..#.#", ".....", "#.#.#");
+            List<String> map7 = List.of("#...#..", ".......", "..#...#", ".......", "#...#..", ".......", "..#...#");
+            List<String> map8 = List.of(".##..", ".##.#", ".....", "#.##.", "..##.");
+            // 5 squares (four small, one large)
+            List<String> map9 = List.of("#.#.#", ".....", "#.#.#", ".....", "#.#.#");
+            // 30 squares
+            List<String> map10 = List.of("#####", "#####", "#####", "#####", "#####");
+
+            List.of(map1, map2, map3, map4).forEach(
+                    m -> assertEquals(1, day03.countSquares(m), m.toString()));
+            List.of(map5, map6, map7, map8).forEach(
+                    m -> assertEquals(2, day03.countSquares(m), m.toString()));
+            assertEquals(5, day03.countSquares(map9));
+            assertEquals(30, day03.countSquares(map10));
+        }
+
+        @Test
+        public void testPart2() {
+            // 1 square each
+            List<String> map1 = List.of("#...#", ".....", ".....", ".....", "#...#");
+            List<String> map2 = List.of(".#...", "....#", ".....", "#....", "...#.");
+            List<String> map3 = List.of("..#..", ".....", "#...#", ".....", "..#..");
+            List<String> map4 = List.of("....#..", ".......", "#......", ".......", "......#", ".......", "..#....");
+            // 6 squares each (four small, one medium, one large)
+            List<String> map5 = List.of("#..#..#", ".......", ".......", "#..#..#", ".......", ".......", "#..#..#");
+            List<String> map6 = List.of("..#....", "....#..", ".#....#", "...#...", "#....#.", "..#....", "....#..");
+            // 5 squares
+            List<String> map7 = List.of("#.###", ".##.#", "##.##", ".#.#.", ".##.#");
+            // 196 squares
+            List<String> map8 = List.of("#######", "#######", "#######", "#######", "#######", "#######", "#######");
+
+            List.of(map1, map2, map3, map4).forEach(
+                    m -> assertEquals(1, day03.countRotatedSquares(m), m.toString()));
+            List.of(map5, map6).forEach(
+                    m -> assertEquals(6, day03.countRotatedSquares(m), m.toString()));
+            assertEquals(5, day03.countRotatedSquares(map7));
+            assertEquals(196, day03.countRotatedSquares(map8));
+        }
     }
 }
