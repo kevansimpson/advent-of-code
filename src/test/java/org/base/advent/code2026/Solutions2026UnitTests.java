@@ -41,6 +41,13 @@ public class Solutions2026UnitTests extends PuzzleTester {
                 1613, Pair::getRight);
     }
 
+    @Test
+    public void verifyDay05() {
+        var day = new Day05(pool);
+        testParallelSolutions(day, day.toButtons("[*9] [0->3] [/3] [*5] [5] [oct] [1->9] [9] [bksp]"),
+                19872, 38115539);
+    }
+
     @BeforeAll
     public static void start() {
         banner(2026);
