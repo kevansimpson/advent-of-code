@@ -31,9 +31,14 @@ public class Solutions2026UnitTests extends PuzzleTester {
 
     @Test
     public void verifyDay03() {
-        testSolutions(new Day03(pool), readLines("/2026/input03.txt"),
-                387, Pair::getLeft,
-                1916, Pair::getRight);
+        testParallelSolutions(new Day03(pool), readLines("/2026/input03.txt"), 387, 1916);
+    }
+
+    @Test
+    public void verifyDay04() {
+        testSolutions(new Day04(), readLines("/2026/input04.txt"),
+                7904, Pair::getLeft,
+                1613, Pair::getRight);
     }
 
     @BeforeAll
