@@ -13,7 +13,7 @@ import java.util.concurrent.Executors;
  * Verify answers for AoC days in 2016 (originally done in Ruby and lost).
  */
 public class Solutions2016UnitTests extends PuzzleTester {
-    private static final ExecutorService pool = Executors.newFixedThreadPool(20);
+    private static final ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor();
 
     @Test
     public void verifyDay01() {

@@ -13,7 +13,7 @@ import java.util.concurrent.Executors;
  * Verify answers for AoC days in 2025.
  */
 public class Solutions2025UnitTests extends PuzzleTester {
-    private static final ExecutorService pool = Executors.newFixedThreadPool(20);
+    private static final ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor();
 
     @Test
     public void verifyDay01() {

@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * Unit tests for 2026 daily puzzle examples.
  */
 public class Examples2026UnitTests extends PuzzleTester {
-    private final ExecutorService pool = Executors.newSingleThreadExecutor();
+    private final ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor();
 
     @Test
     public void testDay01Examples() {
@@ -38,7 +38,7 @@ public class Examples2026UnitTests extends PuzzleTester {
 
     @Nested
     class Day03Examples {
-        Day03 day03 = new Day03();
+        Day03 day03 = new Day03(pool);
 
         @Test
         public void testPart1() {

@@ -14,7 +14,7 @@ import java.util.concurrent.Executors;
  * Unit tests for 2025 daily puzzle examples.
  */
 public class Examples2025UnitTests extends PuzzleTester {
-    private final ExecutorService pool = Executors.newSingleThreadExecutor();
+    private static final ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor();
 
     @Test
     public void testDay01Examples() {

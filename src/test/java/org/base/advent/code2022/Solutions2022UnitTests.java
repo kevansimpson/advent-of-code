@@ -3,6 +3,7 @@ package org.base.advent.code2022;
 import org.base.advent.PuzzleTester;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -118,12 +119,12 @@ public class Solutions2022UnitTests extends PuzzleTester {
         testSolutions(new Day17(), readInput("/2022/input17.txt"), 3124L, 1561176470569L);
     }
 
-//    @Test
-//    public void verifyDay18() {
-//        testSolutions(new Day18(), readLines("/2022/input18.txt"),
-//                3550, Day18.LavaDroplet::surfaceArea,
-//                1824, Day18.LavaDroplet::exterior); // 1824 too low
-//    }
+    @Test @Disabled
+    public void verifyDay18() {
+        testSolutions(new Day18(), readLines("/2022/input18.txt"),
+                3550, Day18.LavaDroplet::surfaceArea,
+                1824, Day18.LavaDroplet::exterior); // 1824 too low
+    }
 
     @BeforeAll
     public static void start() {

@@ -1,22 +1,30 @@
 package org.base.advent.code2026;
 
-import org.apache.commons.lang3.tuple.Pair;
+import org.base.advent.ParallelSolution;
 import org.base.advent.util.Point;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Function;
+import java.util.concurrent.ExecutorService;
 
 /**
  * <a href="https://adventofcode.com/2026/day/3">Day 3</a>
  */
-public class Day03 implements Function<List<String>, Pair<Integer, Integer>> {
+public class Day03 extends ParallelSolution<List<String>> {
+    public Day03(ExecutorService pool) {
+        super(pool);
+    }
+
     @Override
-    public Pair<Integer, Integer> apply(List<String> input) {
-        int size = input.size();
-        return Pair.of(countSquares(mapTrees(input, 1L), size), countRotatedSquares(mapTrees(input, 2L)));
+    public Object solvePart1(List<String> input) {
+        return countSquares(mapTrees(input, 1L), input.size());
+    }
+
+    @Override
+    public Object solvePart2(List<String> input) {
+        return countRotatedSquares(mapTrees(input, 2L));
     }
 
     public int countRotatedSquares(List<String> map) {

@@ -6,14 +6,11 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * Unit tests for 2023 daily puzzle examples.
  */
 public class Examples2023UnitTests extends PuzzleTester {
-    private final ExecutorService pool = Executors.newSingleThreadExecutor();
 
     @Test
     public void testDay03Examples() {
