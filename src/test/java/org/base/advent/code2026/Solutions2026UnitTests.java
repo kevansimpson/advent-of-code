@@ -2,6 +2,7 @@ package org.base.advent.code2026;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.base.advent.PuzzleTester;
+import org.base.advent.util.Point;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -46,6 +47,12 @@ public class Solutions2026UnitTests extends PuzzleTester {
         var day = new Day05(pool);
         testParallelSolutions(day, day.toButtons("[*9] [0->3] [/3] [*5] [5] [oct] [1->9] [9] [bksp]"),
                 19872, 38115539);
+    }
+
+    @Test
+    public void verifyDay06() {
+        testParallelSolutions(new Day06(pool), readLines("/2026/input06.txt"), 
+                "1487", Point.of(42,55));
     }
 
     @BeforeAll

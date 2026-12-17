@@ -2,10 +2,12 @@ package org.base.advent.code2026;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.base.advent.PuzzleTester;
+import org.base.advent.util.Point;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -101,7 +103,18 @@ public class Examples2026UnitTests extends PuzzleTester {
     @Test
     public void testDay05Examples() {
         var day = new Day05(pool);
-        testSolutions(day, day.toButtons("[9] [*9] [/2] [1->9] [oct] [bksp]"),
-                4268, Pair::getLeft, 35332647, Pair::getRight);
+        testParallelSolutions(day, day.toButtons("[9] [*9] [/2] [1->9] [oct] [bksp]"),
+                4268, 35332647);
+    }
+
+    @Test
+    public void testDay06Examples() {
+        List<String> instructions = List.of("7-8", "6-9,8", "1-4,6", "5-7,6,2", "9-2,4", "3-1", "8-3");
+        var day = new Day06(pool);
+        assertEquals("6", day.findCenter(day.untangle(instructions)));
+        assertEquals(Point.of(12,22), day.positionLighting(
+                day.untangle(instructions),
+                "7",
+                Map.of("1", Point.of(11,20), "2", Point.of(10,22), "3", Point.of(12,20))));
     }
 }
