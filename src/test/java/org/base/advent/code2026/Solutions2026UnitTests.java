@@ -55,6 +55,13 @@ public class Solutions2026UnitTests extends PuzzleTester {
                 "1487", Point.of(42,55));
     }
 
+    @Test
+    public void verifyDay07() {
+        testSolutions(new Day07(), readLines("/2026/input07.txt"),
+                Point.of(14381,17240), Pair::getLeft,
+                Point.of(13215,14202), Pair::getRight);
+    }
+
     @BeforeAll
     public static void start() {
         banner(2026);

@@ -117,4 +117,20 @@ public class Examples2026UnitTests extends PuzzleTester {
                 "7",
                 Map.of("1", Point.of(11,20), "2", Point.of(10,22), "3", Point.of(12,20))));
     }
+
+    @Test
+    public void testDay07Examples() {
+        List<String> instructions = List.of(
+                "X is at 0,0", // avoids part 2 spinning endlessly
+                "A is at 10606,13707",
+                "B is +17,-161 from A",
+                "C is -91,+60 from D",
+                "E is at 10379,13888",
+                "G is +0,-0 from H",
+                "SHOVEL is between F and C",
+                "F is at 9960,13817",
+                "D is between E and B");
+        testSolutions(new Day07(), instructions,
+                Point.of(10185,13797), Pair::getLeft, Point.ORIGIN, Pair::getRight);
+    }
 }
