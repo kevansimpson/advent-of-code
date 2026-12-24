@@ -62,6 +62,12 @@ public class Solutions2026UnitTests extends PuzzleTester {
                 Point.of(13215,14202), Pair::getRight);
     }
 
+    @Test
+    public void verifyDay08() {
+        testParallelSolutions(new Day08(pool, 1402L, 16), "cthspkfg",
+                "kpthpshfkpscgfkp", "cgfkspthcgffhscg");
+    }
+
     @BeforeAll
     public static void start() {
         banner(2026);

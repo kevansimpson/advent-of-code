@@ -133,4 +133,10 @@ public class Examples2026UnitTests extends PuzzleTester {
         testSolutions(new Day07(), instructions,
                 Point.of(10185,13797), Pair::getLeft, Point.ORIGIN, Pair::getRight);
     }
+
+    @Test
+    public void testDay08Examples() {
+        testParallelSolutions(new Day08(pool, 60L, 8), "abcde",
+                "dceacbed", "edebcaac");
+    }
 }
